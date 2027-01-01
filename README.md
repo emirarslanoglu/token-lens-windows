@@ -4,7 +4,7 @@
 
 See how many tokens your AI coding tools used today and over the last 30 days, what that would cost at API prices, and how much of each limit is left. In the system tray and on your desktop.
 
-> **Status: just started.** There is no app to download yet, only an empty window above a tray icon. See the [plan](docs/PLAN.md) and the [open work](https://github.com/emirarslanoglu/token-lens-windows/issues). The picture above is a drawing, not a screenshot.
+> **Status: just started.** There is no app to download yet. The [command line](docs/cli.md) already counts, the tray app is still an empty window. See the [plan](docs/PLAN.md) and the [open work](https://github.com/emirarslanoglu/token-lens-windows/issues). The picture above is a drawing, not a screenshot.
 
 Looking for the Mac app? That is [Token Lens for macOS](https://github.com/emirarslanoglu/token-lens).
 

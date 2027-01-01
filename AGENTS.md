@@ -1,6 +1,6 @@
 # Token Lens for Windows
 
-A Windows 11 tray app in Rust and [Slint](https://slint.dev) that shows tokens, costs and limits of AI coding tools. So far it is an empty window above a tray icon. [docs/PLAN.md](docs/PLAN.md) has the technology, the structure and the order of work. Read it first.
+A Windows 11 tray app in Rust and [Slint](https://slint.dev) that shows tokens, costs and limits of AI coding tools. So far the command line counts and the tray app is an empty window. [docs/PLAN.md](docs/PLAN.md) has the technology, the structure and the order of work. Read it first.
 
 ## How work runs
 
@@ -39,6 +39,7 @@ You need [Rust](https://rustup.rs) and a linker: the C++ build tools of Visual S
 ```powershell
 git config core.hooksPath .githooks    # once per clone: checks every push
 cargo run -p token-lens                # the app
+cargo run -p tokenlens -- status       # reads the real sessions of this PC
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all

@@ -36,8 +36,8 @@ The app itself is measured with `scripts/measure-idle.ps1`:
 
 | State | Memory | Processor time |
 | --- | --- | --- |
-| Flyout never opened | 2.2 MB | 0 ms in 15 s |
-| Opened, then closed | 3.3 MB | 0 ms in 15 s |
+| Flyout never opened | 2.1 MB | 0 ms in 10 min |
+| Opened, then closed | 3.1 MB | 63 ms in 10 min |
 
 ## Structure
 

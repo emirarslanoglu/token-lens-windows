@@ -4391,6 +4391,11 @@ dependencies = [
 [[package]]
 name = "tokenlens"
 version = "0.0.1"
+dependencies = [
+ "chrono",
+ "serde_json",
+ "tokenlens-core",
+]
 
 [[package]]
 name = "tokenlens-core"
