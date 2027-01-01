@@ -1,0 +1,43 @@
+import { Palette, VerticalBox } from "std-widgets.slint";
+
+export component Flyout inherits Window {
+    callback dismissed();
+
+    title: "Token Lens";
+    width: 360px;
+    height: 420px;
+    no-frame: true;
+    always-on-top: true;
+    background: Palette.background;
+    default-font-family: "Segoe UI Variable";
+    forward-focus: keys;
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.dismissed();
+                return accept;
+            }
+            reject
+        }
+
+        VerticalBox {
+            padding: 20px;
+            spacing: 4px;
+            alignment: start;
+
+            Text {
+                text: "Token Lens";
+                font-size: 20px;
+                font-weight: 600;
+                accessible-role: text;
+            }
+
+            Text {
+                text: "There is nothing to show yet.";
+                color: Palette.foreground.transparentize(0.35);
+                wrap: word-wrap;
+            }
+        }
+    }
+}

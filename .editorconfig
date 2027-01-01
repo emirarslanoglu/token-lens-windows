@@ -7,7 +7,7 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
 
-[*.{md,json,yml,yaml,csproj,props,slnx,xaml,svg}]
+[*.{md,json,yml,yaml,svg,manifest}]
 indent_size = 2
 
 [*.md]

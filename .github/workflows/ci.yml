@@ -21,3 +21,22 @@ jobs:
       - name: Look for private data
         shell: pwsh
         run: ./scripts/check-repo.ps1 -History
+
+  test:
+    name: Test (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  release:
+    name: Release build (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo build --release --workspace --locked
+      - run: ./target/release/tokenlens.exe --version

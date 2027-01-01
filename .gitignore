@@ -13,17 +13,10 @@ CLAUDE.local.md
 
 # Signing
 *.pfx
-*.snk
 
 # Build output and editors
-bin/
-obj/
+/target/
 artifacts/
-TestResults/
-AppPackages/
 *.msix
-*.binlog
-.vs/
-*.user
 Thumbs.db
 Desktop.ini
