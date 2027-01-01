@@ -4329,6 +4329,11 @@ version = "0.0.1"
 [[package]]
 name = "tokenlens-core"
 version = "0.0.1"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "tokio"

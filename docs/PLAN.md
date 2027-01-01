@@ -63,6 +63,8 @@ tokenlens command                    crates/cli    tokenlens.exe
 | Antigravity | `%USERPROFILE%\.gemini\antigravity\conversations` | Tokens, models. Fields not certain yet |
 | OpenCode | `%USERPROFILE%\.local\share\opencode\opencode.db` | Tokens, models |
 
+Prices are in [prices.json](../crates/core/src/prices.json), each with the provider's official page. Costs use the standard API prices. A price that changes gets a second entry with its first day, so older days keep their cost.
+
 [FORMATS.md](FORMATS.md) describes the records of the first three. Sessions inside WSL are in a different home folder and come later.
 
 ## Milestones
