@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="Token Lens for Windows. Drawing of a tray window with sample numbers.">
+  <rect width="1000" height="300" rx="16" fill="#0f1b2d"/>
+  <g font-family="Segoe UI,Helvetica,Arial,sans-serif" fill="#ffffff">
+    <text x="56" y="138" font-size="58" font-weight="600">Token Lens</text>
+    <text x="58" y="182" font-size="25" fill="#7cc4ff">for Windows</text>
+    <text x="58" y="226" font-size="18" fill="#a9b8cc">Tokens, costs and limits at a glance</text>
+    <rect x="560" y="24" width="384" height="214" rx="10" fill="#1d2a3d" stroke="#34465e"/>
+    <g font-size="14" fill="#a9b8cc">
+      <text x="584" y="56">Today</text>
+      <text x="764" y="56">Last 30 days</text>
+      <text x="584" y="140">Claude Code</text>
+      <text x="584" y="174">Codex</text>
+      <text x="584" y="208">Antigravity</text>
+    </g>
+    <g font-size="30" font-weight="600">
+      <text x="584" y="92">120K</text>
+      <text x="764" y="92">2.4M</text>
+    </g>
+    <g fill="#34465e">
+      <rect x="690" y="132" width="180" height="8" rx="4"/>
+      <rect x="690" y="166" width="180" height="8" rx="4"/>
+      <rect x="690" y="200" width="180" height="8" rx="4"/>
+    </g>
+    <g fill="#4aa8ff">
+      <rect x="690" y="132" width="130" height="8" rx="4"/>
+      <rect x="690" y="166" width="88" height="8" rx="4"/>
+      <rect x="690" y="200" width="160" height="8" rx="4"/>
+    </g>
+    <g font-size="13" text-anchor="end" fill="#d5deea">
+      <text x="922" y="140">72%</text>
+      <text x="922" y="174">49%</text>
+      <text x="922" y="208">89%</text>
+    </g>
+    <rect y="254" width="1000" height="46" fill="#172436"/>
+    <rect x="836" y="266" width="22" height="22" rx="5" fill="#4aa8ff"/>
+    <circle cx="846" cy="276" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M850 280l4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <text x="922" y="282" font-size="13" text-anchor="end" fill="#d5deea">12:00</text>
+  </g>
+</svg>

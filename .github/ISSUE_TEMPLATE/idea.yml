@@ -1,0 +1,19 @@
+name: Idea
+description: Something Token Lens for Windows should do
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Leave out names, paths, project names and your own token counts.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or annoying?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should happen instead?
+    validations:
+      required: true

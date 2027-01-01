@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops a push that contains private data. Turn on once per clone:
+#   git config core.hooksPath .githooks
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check-repo.ps1

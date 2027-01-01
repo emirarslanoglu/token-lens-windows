@@ -1,0 +1,29 @@
+# Personal: notes, measurements, real data. Never published
+/private/
+.claude/settings.local.json
+CLAUDE.local.md
+.env*
+
+# Session files and databases of other tools
+*.jsonl
+*.jsonl.zst
+*.sqlite*
+*.db
+*.db-*
+
+# Signing
+*.pfx
+*.snk
+
+# Build output and editors
+bin/
+obj/
+artifacts/
+TestResults/
+AppPackages/
+*.msix
+*.binlog
+.vs/
+*.user
+Thumbs.db
+Desktop.ini
