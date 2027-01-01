@@ -92,6 +92,8 @@ Checked on every record of the PC looked at:
 - `total_tokens` is `input_tokens` plus `output_tokens`. **Cached and cache-write tokens are part of the input,** reasoning is part of the output. This differs from Claude Code.
 - The same totals can be written twice in a row. Without these repeats, all `last_token_usage` of a session add up to its final `total_token_usage`.
 - `info`, `secondary` and single limits can be `null`.
+- **A fork repeats the counters of its parent** with new times and no common identifier. Equal `last_token_usage` and `total_token_usage` within one chain of `forked_from_id` are the same response. Subagents have a `parent_thread_id`, but start at zero and are not copies.
+- `tokens_used` in the list of threads equals the last `total_tokens` of the session.
 
 `state_5.sqlite` has a table `threads` with `id`, `cwd`, `model`, `tokens_used`, `created_at` and `rollout_path`. The number in the file name has changed before. It also holds `title`, `preview` and `first_user_message`, which are conversation: never select them.
 
@@ -107,9 +109,13 @@ Little was there to look at, so this is a **starting point, not a result**:
 | 1 › 4 › 3 | Output tokens |
 | 1 › 4 › 5 | Tokens read from the cache. Missing if there were none |
 | 1 › 4 › 9 and 10 | Two parts of the output, they add up to field 3 |
+| 1 › 4 › 11 | Identifier of the response, different in every row |
 | 1 › 19 | Model name |
+| 2 | Packed numbers: the steps this request made, `idx` in the table `steps` |
 
-Open: which field holds the time, what tells copies of a request apart, and whether the numbers match what Antigravity shows. `conversation_summaries.db` beside the folder holds titles and text. It isn't needed.
+The request has no time. The step has one: `metadata` in `steps`, field 1 › 1, in seconds since 1970.
+
+Open: whether the input already contains the cached tokens, and whether the numbers match what Antigravity shows. Token Lens takes them as separate, because in most requests the cache part was larger than the input. `conversation_summaries.db` beside the folder holds titles and text. It isn't needed.
 
 ## The same on all three
 

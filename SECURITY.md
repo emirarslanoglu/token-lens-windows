@@ -18,4 +18,10 @@ These rules are fixed before the first line of code. Changing one needs an issue
 - **API keys** you enter are stored in Windows Credential Manager and sent only to their provider, over HTTPS, without following redirects.
 - **No administrator rights.**
 
-Each new provider adds a line here that says exactly what it reads.
+Each new provider adds a line here that says exactly what it reads:
+
+- **Claude Code:** session files. Taken from them: time, identifiers, model, mode, token numbers, working folder.
+- **Codex:** session files, and identifiers and token numbers from its list of threads. Taken from them: the same as above.
+- **Antigravity:** conversation databases. Taken from them: time, identifier, model, token numbers.
+
+Token Lens keeps this in `%LOCALAPPDATA%\Token Lens\index.db`. Identifiers, file names and folders are only in it as hashes. A database left behind by a crash is read from a copy in the temporary folder, which is deleted right after.
