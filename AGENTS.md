@@ -1,6 +1,6 @@
 # Token Lens for Windows
 
-A native Windows 11 tray app that shows tokens, costs and limits of AI coding tools. The app doesn't exist yet: [docs/PLAN.md](docs/PLAN.md) has the technology, the structure and the order of work. Read it first.
+A Windows 11 tray app in Rust and [Slint](https://slint.dev) that shows tokens, costs and limits of AI coding tools. So far it is an empty window above a tray icon. [docs/PLAN.md](docs/PLAN.md) has the technology, the structure and the order of work. Read it first.
 
 ## How work runs
 
@@ -32,11 +32,20 @@ A native Windows 11 tray app that shows tokens, costs and limits of AI coding to
 - A read error must be visible. A total that is silently too low looks correct.
 - Anything that animates or ticks must stop while its window is hidden.
 
-## Check
+## Build and check
+
+You need [Rust](https://rustup.rs) and a linker: the C++ build tools of Visual Studio, or [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw) with Rust's `x86_64-pc-windows-gnullvm` toolchain, which is much smaller. `rust-toolchain.toml` picks the version.
 
 ```powershell
-git config core.hooksPath .githooks   # once per clone: checks every push
-.\scripts\check-repo.ps1              # private data in files and new commits
+git config core.hooksPath .githooks    # once per clone: checks every push
+cargo run -p token-lens                # the app
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all
+.\scripts\check-repo.ps1               # private data in files and new commits
+.\scripts\measure-idle.ps1             # memory and idle CPU of the release build
 ```
+
+Measure again after a change to the app. Idle CPU stays at zero, and a few more megabytes need a reason.
 
 The check can't see issue and pull request text. Read that yourself before posting. Say what you ran, and list what nobody has checked yet.

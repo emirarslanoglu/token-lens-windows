@@ -4,33 +4,54 @@ The goal: what [Token Lens for macOS](https://github.com/emirarslanoglu/token-le
 
 ## Technology
 
-Proposed. The first milestone tests these choices before anything is built on them.
-
 | Part | Choice | Why |
 | --- | --- | --- |
-| Language | C# on .NET 10 | Long-term support [until November 2028](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) |
-| Interface | WinUI 3 (Windows App SDK) | The look of Windows 11, and the SDK that Windows widgets use. If it needs too much memory while idle: WPF |
-| Tray | Windows' own `Shell_NotifyIcon` | WinUI has no tray icon of its own |
+| Language | Rust | No runtime beside the app, and fast enough to read gigabytes of sessions |
+| Interface | [Slint](https://slint.dev), drawn by the processor | A tenth of the memory of WinUI, see below |
+| Tray | Windows' own `Shell_NotifyIcon` | Tells where the icon is, so the flyout can open above it |
 | Databases | SQLite, opened read-only | Codex, Antigravity and OpenCode keep data in it |
 | Keys | Windows Credential Manager | Only for providers that need an API key |
-| Tests | xUnit with made-up records | Runs without the app and without real data |
+| Tests | `cargo test` with made-up records | Runs without the app and without real data |
 
 Every further package needs a reason in its pull request. Windows 11 on x64 first, Arm64 when someone can test it.
+
+### How it was chosen
+
+The same small app, a tray icon with one window, was built five times and measured on one Windows 11 PC in January 2027. Memory is the private working set, the part no other program shares.
+
+| Trial | Window never opened | Opened, then closed | Files to ship |
+| --- | --- | --- | --- |
+| C#, WinUI 3 | 20 MB | 31 MB | 232 MB |
+| C#, WPF | 9 MB | 26 MB | 140 MB |
+| Rust, WinUI 3 (`windows-reactor`, a preview) | 15 MB | 27 MB | 59 MB |
+| **Rust, Slint** | **2 MB** | **3 MB** | **8 MB** |
+| Rust, tray icon only | 1 MB | | 0.3 MB |
+
+None used noticeable processor time while idle. The interface decides, not the language: with WinUI, Rust saves little. A Slint window with a chart, rings, bars and buttons took about 4 MB, so the lead holds with something to show.
+
+What Slint costs us: it imitates Windows controls instead of using them, and has no see-through Mica background. Its [royalty-free license](https://github.com/slint-ui/slint/blob/master/LICENSES/LicenseRef-Slint-Royalty-free-2.0.md) asks for a visible credit, which goes into the app's About page.
+
+The app itself is measured with `scripts/measure-idle.ps1`:
+
+| State | Memory | Processor time |
+| --- | --- | --- |
+| Flyout never opened | 2.2 MB | 0 ms in 15 s |
+| Opened, then closed | 3.3 MB | 0 ms in 15 s |
 
 ## Structure
 
 ```text
 session files, databases, provider APIs
-        │  one reader per tool       TokenLens.Core/Providers
+        │  one reader per tool, index, prices
         ▼
-snapshot per provider                TokenLens.Core/Domain
-        │  refresh, index, alerts    TokenLens.Core/Services
+totals per tool                      crates/core
+        │
         ▼
-tray, Overview, Settings, widget     TokenLens.App
-tokenlens command                    TokenLens.Cli
+tray, Overview, Settings, widget     crates/app    token-lens.exe
+tokenlens command                    crates/cli    tokenlens.exe
 ```
 
-`TokenLens.Core` knows nothing about the interface, so all counting can be tested on its own. Views never read files of other tools.
+`core` knows nothing about the interface and has no `unsafe` code, so all counting can be tested on its own. In `app`, only `tray.rs` and `native.rs` call Windows directly. Views never read files of other tools.
 
 ## Where the data is
 
@@ -48,8 +69,8 @@ These places exist on a Windows PC with the tools installed. Whether the records
 
 ### M0 · Foundation
 
-- Small trial: tray icon, flyout window and idle memory with WinUI 3
-- Solution with Core, App, Cli and tests. CI builds it on Windows
+- Trials that decide the language and the interface
+- Workspace with core, app, command line and tests. CI builds it on Windows
 - Record formats of Claude Code, Codex and Antigravity on Windows, with made-up examples
 
 **Done when** an empty app sits in the tray, CI is green and the memory figure is written down.
@@ -113,6 +134,5 @@ A tool is added when someone uses it on Windows and can check the result.
 
 | Question | Now | Decide by |
 | --- | --- | --- |
-| WinUI 3 or WPF | WinUI 3 | M0, after measuring |
 | How to sign | Unsigned at first. The Microsoft Store [signs packages itself](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options) and is the likely way to the Widgets board | M5 |
 | Claude limits | Off until turned on, because it has to use the saved sign-in. Never renews or changes it | M2 |
