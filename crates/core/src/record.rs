@@ -34,3 +34,29 @@ impl AddAssign for Tokens {
         self.output += other.output;
     }
 }
+
+/// One answer of a model.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Response {
+    /// The same for every copy of this response.
+    pub id: i64,
+    /// Seconds since 1970, UTC.
+    pub time: i64,
+    pub model: String,
+    pub tokens: Tokens,
+    /// Answered in the faster, more expensive mode.
+    pub fast: bool,
+    pub session: i64,
+    /// Hash of the working folder, if the tool recorded it.
+    pub folder: Option<i64>,
+}
+
+/// A record that should have been readable but was not.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Unreadable;
+
+pub fn parse_time(text: &str) -> Result<i64, Unreadable> {
+    chrono::DateTime::parse_from_rfc3339(text)
+        .map(|time| time.timestamp())
+        .map_err(|_| Unreadable)
+}

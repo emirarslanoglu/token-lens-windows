@@ -10,6 +10,7 @@ The goal: what [Token Lens for macOS](https://github.com/emirarslanoglu/token-le
 | Interface | [Slint](https://slint.dev), drawn by the processor | A tenth of the memory of WinUI, see below |
 | Tray | Windows' own `Shell_NotifyIcon` | Tells where the icon is, so the flyout can open above it |
 | Databases | SQLite, opened read-only | Codex, Antigravity and OpenCode keep data in it |
+| Index | SQLite in `%LOCALAPPDATA%\Token Lens` | Survives a crash while writing, and several programs can use it at once |
 | Keys | Windows Credential Manager | Only for providers that need an API key |
 | Tests | `cargo test` with made-up records | Runs without the app and without real data |
 
@@ -60,7 +61,7 @@ tokenlens command                    crates/cli    tokenlens.exe
 | Claude Code | `%USERPROFILE%\.claude\projects`, or `CLAUDE_CONFIG_DIR` | Tokens, models, projects, sessions |
 | Codex | `%USERPROFILE%\.codex`: `sessions`, `archived_sessions`, `state_5.sqlite`, or `CODEX_HOME` | Tokens, models, projects |
 | Codex limits | `codex app-server`, request `account/rateLimits/read` | Remaining limits. Codex signs itself in |
-| Antigravity | `%USERPROFILE%\.gemini\antigravity\conversations` | Tokens, models. Fields not certain yet |
+| Antigravity | `%USERPROFILE%\.gemini\antigravity\conversations` | Tokens, models. Meaning of the fields [not certain](FORMATS.md#antigravity) |
 | OpenCode | `%USERPROFILE%\.local\share\opencode\opencode.db` | Tokens, models |
 
 Prices are in [prices.json](../crates/core/src/prices.json), each with the provider's official page. Costs use the standard API prices. A price that changes gets a second entry with its first day, so older days keep their cost.
