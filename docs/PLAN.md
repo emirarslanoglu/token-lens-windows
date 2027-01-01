@@ -39,10 +39,10 @@ tokenlens command                    TokenLens.Cli
 | Claude Code | `%USERPROFILE%\.claude\projects`, or `CLAUDE_CONFIG_DIR` | Tokens, models, projects, sessions |
 | Codex | `%USERPROFILE%\.codex`: `sessions`, `archived_sessions`, `state_5.sqlite`, or `CODEX_HOME` | Tokens, models, projects |
 | Codex limits | `codex app-server`, request `account/rateLimits/read` | Remaining limits. Codex signs itself in |
-| Antigravity | Below `%USERPROFILE%\.gemini` and `%APPDATA%\Antigravity` | Tokens. Exact databases still to be checked |
+| Antigravity | `%USERPROFILE%\.gemini\antigravity\conversations` | Tokens, models. Fields not certain yet |
 | OpenCode | `%USERPROFILE%\.local\share\opencode\opencode.db` | Tokens, models |
 
-These places exist on a Windows PC with the tools installed. Whether the records inside look the same as on a Mac is a task of its own. Sessions inside WSL are in a different home folder and come later.
+[FORMATS.md](FORMATS.md) describes the records of the first three. Sessions inside WSL are in a different home folder and come later.
 
 ## Milestones
 
